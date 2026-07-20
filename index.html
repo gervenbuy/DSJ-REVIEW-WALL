@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>電商神助手｜學員心得牆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#081120;
+  --navy:#0D1B2E;
+  --card:#13233A;
+  --card-lite:#1A2E4A;
+  --gold:#E8C15A;
+  --gold-deep:#C9A03B;
+  --gold-soft:rgba(232,193,90,.14);
+  --ink:#EAF0F8;
+  --ink-dim:#9DB0C8;
+  --line:rgba(232,193,90,.18);
+  --radius:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:var(--navy-deep);
+  color:var(--ink);
+  min-height:100vh;
+  background-image:
+    radial-gradient(1200px 600px at 85% -10%, rgba(232,193,90,.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(38,80,140,.25), transparent 60%);
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── Header ── */
+header{padding:44px 0 8px;text-align:center}
+.brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.85rem;letter-spacing:.35em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:18px;
+}
+.brand::before,.brand::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));}
+.brand::after{background:linear-gradient(90deg,var(--gold),transparent)}
+h1{
+  font-family:'Noto Serif TC',serif;font-weight:900;
+  font-size:clamp(1.9rem,5.5vw,3rem);line-height:1.25;
+}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--ink-dim);margin-top:12px;font-size:.98rem;line-height:1.7}
+
+/* ── CTA ── */
+.cta-row{display:flex;justify-content:center;margin:28px 0 10px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:inherit;font-size:1rem;font-weight:700;
+  padding:14px 30px;border-radius:999px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+  color:#1A1405;letter-spacing:.05em;
+  box-shadow:0 8px 24px rgba(232,193,90,.25);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(232,193,90,.35)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--line);box-shadow:none;
+}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ── Wall ── */
+.wall-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin:44px 0 18px;border-bottom:1px solid var(--line);padding-bottom:12px;
+}
+.wall-head h2{font-family:'Noto Serif TC',serif;font-size:1.3rem;font-weight:700}
+.wall-head .count{color:var(--ink-dim);font-size:.85rem}
+.wall{
+  columns:2;column-gap:16px;padding-bottom:80px;
+}
+@media(max-width:640px){.wall{columns:1}}
+.quote-card{
+  break-inside:avoid;margin-bottom:16px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px 22px 20px;position:relative;
+  animation:rise .5s ease both;
+}
+.quote-card::before{
+  content:"“";
+  position:absolute;top:6px;left:16px;
+  font-family:'Noto Serif TC',serif;font-size:3.2rem;font-weight:900;
+  color:var(--gold);opacity:.85;line-height:1;
+}
+.quote-card p{
+  margin-top:20px;line-height:1.85;font-size:.97rem;color:var(--ink);
+  white-space:pre-wrap;word-break:break-word;
+}
+.quote-card .meta{
+  display:flex;align-items:center;gap:8px;margin-top:16px;
+  color:var(--ink-dim);font-size:.82rem;
+}
+.quote-card .meta .name{color:var(--gold);font-weight:500}
+.quote-card .meta::before{content:"";width:18px;height:1px;background:var(--gold-deep)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.empty,.loading{
+  text-align:center;color:var(--ink-dim);padding:60px 0 100px;line-height:1.8;
+}
+.loading .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin:0 3px;animation:blink 1.2s infinite}
+.loading .dot:nth-child(2){animation-delay:.2s}
+.loading .dot:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+/* ── Modal / Survey ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(4,9,18,.8);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;z-index:50;
+}
+.overlay.open{display:flex}
+@media(min-width:641px){.overlay{align-items:center}}
+.sheet{
+  width:100%;max-width:520px;max-height:92vh;overflow-y:auto;
+  background:var(--navy);border:1px solid var(--line);
+  border-radius:24px 24px 0 0;padding:26px 24px 34px;
+  animation:sheetUp .3s ease;
+}
+@media(min-width:641px){.sheet{border-radius:24px;padding:32px 34px 38px}}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sheet-top .tag{font-size:.78rem;letter-spacing:.2em;color:var(--gold)}
+.close{
+  background:none;border:none;color:var(--ink-dim);font-size:1.5rem;cursor:pointer;line-height:1;
+}
+.progress{
+  height:4px;background:var(--card-lite);border-radius:99px;overflow:hidden;margin-bottom:26px;
+}
+.progress i{
+  display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold));
+  transition:width .35s ease;
+}
+.step{display:none;animation:fadeIn .3s ease}
+.step.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.q-label{font-size:.8rem;color:var(--ink-dim);letter-spacing:.1em;margin-bottom:8px}
+.q-title{
+  font-family:'Noto Serif TC',serif;font-size:1.25rem;font-weight:700;
+  line-height:1.5;margin-bottom:6px;
+}
+.q-hint{font-size:.85rem;color:var(--ink-dim);margin-bottom:18px;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  text-align:left;font-family:inherit;font-size:.95rem;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;cursor:pointer;transition:all .15s ease;line-height:1.5;
+}
+.opt:hover{border-color:var(--gold);background:var(--card-lite)}
+.opt.sel{
+  border-color:var(--gold);background:var(--gold-soft);
+  color:var(--gold);font-weight:700;
+}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.nps button{
+  aspect-ratio:1;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-family:inherit;font-weight:700;
+  cursor:pointer;transition:all .15s ease;font-size:.9rem;
+}
+.nps button:hover{border-color:var(--gold)}
+.nps button.sel{background:var(--gold);color:#1A1405;border-color:var(--gold)}
+.nps-ends{display:flex;justify-content:space-between;font-size:.75rem;color:var(--ink-dim);margin-top:8px}
+textarea,input[type=text]{
+  width:100%;font-family:inherit;font-size:.95rem;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;resize:vertical;line-height:1.7;
+}
+textarea:focus,input:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:130px}
+.nav-row{display:flex;gap:10px;margin-top:26px}
+.nav-row .btn{flex:1;justify-content:center;padding:13px 0}
+.field-note{font-size:.78rem;color:var(--ink-dim);margin-top:8px;line-height:1.6}
+.privacy{
+  margin-top:14px;padding:12px 14px;border-radius:10px;
+  background:var(--gold-soft);border:1px dashed var(--line);
+  font-size:.8rem;color:var(--ink-dim);line-height:1.7;
+}
+.privacy b{color:var(--gold);font-weight:500}
+
+/* ── Done ── */
+.done{text-align:center;padding:20px 0}
+.done .ring{
+  width:72px;height:72px;border-radius:50%;margin:0 auto 20px;
+  border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:var(--gold);animation:pop .4s ease;
+}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.done h3{font-family:'Noto Serif TC',serif;font-size:1.35rem;margin-bottom:10px}
+.done p{color:var(--ink-dim);line-height:1.8;font-size:.92rem}
+
+footer{
+  text-align:center;color:var(--ink-dim);font-size:.78rem;
+  padding:30px 0 44px;letter-spacing:.15em;
+}
+footer b{color:var(--gold);font-weight:500}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">電商神助手</div>
+  <h1>學員<em>心得牆</em></h1>
+  <p class="sub">每一則分享，都是一位老闆把 AI 真正用進生意裡的證明。<br>留下你的心得，也給下一位學員一點方向。</p>
+  <div class="cta-row">
+    <button class="btn" id="openBtn">✦ 我要分享心得</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="wall-head">
+    <h2>大家的真實回饋</h2>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="loading" id="loading">載入心得中<span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <div class="wall" id="wall"></div>
+  <div class="empty" id="empty" style="display:none">還沒有人留言，成為第一位分享的學員吧！</div>
+</main>
+
+<footer>電商神助手 <b>AI CO-PILOT</b> ｜ 學員回饋系統</footer>
+
+<!-- ── Survey Modal ── -->
+<div class="overlay" id="overlay">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-top">
+      <span class="tag">課後回饋</span>
+      <button class="close" id="closeBtn" aria-label="關閉">×</button>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+
+    <!-- Q1 吸收程度 -->
+    <section class="step on" data-step="0">
+      <div class="q-label">1 / 6</div>
+      <div class="q-title">這次課程的內容，你吸收得如何？</div>
+      <div class="q-hint">誠實回答就好，這能幫我們調整教學節奏。</div>
+      <div class="opts" data-key="absorb">
+        <button class="opt">🔥 幾乎全部吸收，回去就能用</button>
+        <button class="opt">👍 大部分都懂，少數地方要再消化</button>
+        <button class="opt">🤔 大概一半，需要複習或再問</button>
+        <button class="opt">😵 有點吃力，希望有更多手把手帶做</button>
+      </div>
+    </section>
+
+    <!-- Q2 最有收穫 -->
+    <section class="step" data-step="1">
+      <div class="q-label">2 / 6</div>
+      <div class="q-title">哪個部分讓你最有收穫？</div>
+      <div class="q-hint">可以想一下：回家後最想先動手的是哪一塊？</div>
+      <div class="opts" data-key="best">
+        <button class="opt">🤖 AI 工具實際操作（Claude / ChatGPT）</button>
+        <button class="opt">⚙️ 自動化流程與串接（表單、試算表、機器人）</button>
+        <button class="opt">🛒 電商 / 行銷上的實戰應用</button>
+        <button class="opt">🧭 整體觀念與工作流程的重新設計</button>
+        <button class="opt">💬 現場問答與同學交流</button>
+      </div>
+    </section>
+
+    <!-- Q3 應用狀況 -->
+    <section class="step" data-step="2">
+      <div class="q-label">3 / 6</div>
+      <div class="q-title">課程學到的東西，你實際用上了嗎？</div>
+      <div class="opts" data-key="applied">
+        <button class="opt">✅ 已經用在工作或生意上了</button>
+        <button class="opt">🧪 正在嘗試，還在摸索中</button>
+        <button class="opt">📌 有計畫，但還沒開始動手</button>
+        <button class="opt">⏸ 還沒有，不確定從哪裡開始</button>
+      </div>
+    </section>
+
+    <!-- Q4 卡關 -->
+    <section class="step" data-step="3">
+      <div class="q-label">4 / 6</div>
+      <div class="q-title">目前有卡關的地方嗎？</div>
+      <div class="q-hint">選填。寫下來，我們會參考這些內容安排補充教學或 QA。</div>
+      <textarea id="stuck" placeholder="例如：API 串接那段沒跟上、不知道怎麼把機器人接到自己的 LINE OA…"></textarea>
+      <div class="nav-row">
+        <button class="btn ghost" data-back>上一步</button>
+        <button class="btn" data-next>下一步</button>
+      </div>
+    </section>
+
+    <!-- Q5 NPS -->
+    <section class="step" data-step="4">
+      <div class="q-label">5 / 6</div>
+      <div class="q-title">你會推薦這門課給朋友或其他老闆嗎？</div>
+      <div class="nps" id="nps"></div>
+      <div class="nps-ends"><span>0 完全不會</span><span>10 一定會</span></div>
+    </section>
+
+    <!-- Q6 心得（公開） -->
+    <section class="step" data-step="5">
+      <div class="q-label">6 / 6 ・ 這一題會公開</div>
+      <div class="q-title">最後，留下一段給大家看的心得吧！</div>
+      <div class="q-hint">寫給還在觀望的老闆們看：你上完課最大的改變或收穫是什麼？</div>
+      <textarea id="review" placeholder="例如：本來以為 AI 離我很遠，上完課當天就把客服罐頭訊息全部改成自動回覆了…"></textarea>
+      <input type="text" id="nickname" placeholder="顯示暱稱（選填，留白就是「匿名學員」）" style="margin-top:10px">
+      <div class="privacy">🔒 <b>只有這段心得與暱稱會出現在心得牆上。</b>前面五題的問卷內容僅供電商神助手團隊內部改進課程使用，不會公開。</div>
+      <div class="nav-row">
+        <button class="btn ghost" data-back>上一步</button>
+        <button class="btn" id="submitBtn">送出分享 ✦</button>
+      </div>
+    </section>
+
+    <!-- Done -->
+    <section class="step" data-step="6">
+      <div class="done">
+        <div class="ring">✓</div>
+        <h3>感謝你的分享！</h3>
+        <p>你的心得已經送出，馬上就會出現在心得牆上。<br>問卷的部分我們團隊會認真看完，持續把課程做得更好 💪</p>
+        <div class="nav-row"><button class="btn" id="finishBtn">回到心得牆</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   部署後把這裡換成你的 Apps Script 網址（/exec 結尾）
+   留空時會顯示示範心得，方便先預覽版面
+══════════════════════════════════════════════ */
+const GAS_URL = "";
+
+const answers = { absorb:"", best:"", applied:"", stuck:"", nps:"", review:"", nickname:"" };
+let step = 0;
+const TOTAL = 6;
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* ── 心得牆 ── */
+const DEMO = [
+  {nickname:"匿名學員", review:"本來以為 AI 是工程師的事，上完課當天回家就把 Shopee 的商品描述全部用 Claude 重寫一輪，速度快到不敢相信。", ts:""},
+  {nickname:"種水果的大姐", review:"我連 Excel 都不太會，但老師一步一步帶，現在訂單整理從兩小時變二十分鐘。真心推薦給跟我一樣的傳統產業老闆。", ts:""},
+  {nickname:"匿名學員", review:"最有價值的是「工作流程重新設計」那段，不是學工具，是學怎麼想。回去把整個接單流程砍掉重練了。", ts:""}
+];
+
+async function loadWall(){
+  const wall = $("#wall"), loading = $("#loading"), empty = $("#empty");
+  let list = [];
+  if(!GAS_URL){
+    list = DEMO;
+  }else{
+    try{
+      const res = await fetch(GAS_URL + "?action=list");
+      const data = await res.json();
+      list = data.items || [];
+    }catch(e){
+      loading.textContent = "心得載入失敗，請稍後再試。";
+      return;
+    }
+  }
+  loading.style.display = "none";
+  if(!list.length){ empty.style.display = "block"; return; }
+  $("#count").textContent = "共 " + list.length + " 則分享";
+  wall.innerHTML = "";
+  list.forEach((item,i)=>{
+    const card = document.createElement("div");
+    card.className = "quote-card";
+    card.style.animationDelay = (i*0.06)+"s";
+    const p = document.createElement("p");
+    p.textContent = item.review;
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = item.nickname || "匿名學員";
+    meta.appendChild(name);
+    if(item.ts){
+      const t = document.createElement("span");
+      t.textContent = item.ts;
+      meta.appendChild(t);
+    }
+    card.appendChild(p); card.appendChild(meta);
+    wall.appendChild(card);
+  });
+}
+loadWall();
+
+/* ── Modal 控制 ── */
+$("#openBtn").onclick = ()=>{ $("#overlay").classList.add("open"); goto(0); };
+$("#closeBtn").onclick = ()=> $("#overlay").classList.remove("open");
+$("#finishBtn").onclick = ()=>{ $("#overlay").classList.remove("open"); loadWall(); };
+
+function goto(n){
+  step = n;
+  $$(".step").forEach(s=> s.classList.toggle("on", +s.dataset.step === n));
+  $("#bar").style.width = Math.min(n/TOTAL*100,100) + "%";
+  $(".sheet").scrollTop = 0;
+}
+
+/* 選項題：點了就自動下一題 */
+$$(".opts").forEach(box=>{
+  box.querySelectorAll(".opt").forEach(btn=>{
+    btn.onclick = ()=>{
+      box.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+      btn.classList.add("sel");
+      answers[box.dataset.key] = btn.textContent.trim();
+      setTimeout(()=> goto(step+1), 280);
+    };
+  });
+});
+
+/* NPS */
+const npsBox = $("#nps");
+for(let i=0;i<=10;i++){
+  const b = document.createElement("button");
+  b.textContent = i;
+  b.onclick = ()=>{
+    npsBox.querySelectorAll("button").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel");
+    answers.nps = i;
+    setTimeout(()=> goto(step+1), 280);
+  };
+  npsBox.appendChild(b);
+}
+
+/* 上一步 / 下一步 */
+$$("[data-back]").forEach(b=> b.onclick = ()=> goto(step-1));
+$$("[data-next]").forEach(b=> b.onclick = ()=>{
+  answers.stuck = $("#stuck").value.trim();
+  goto(step+1);
+});
+
+/* 送出 */
+$("#submitBtn").onclick = async ()=>{
+  const review = $("#review").value.trim();
+  if(!review){ $("#review").focus(); $("#review").style.borderColor="#E36B6B"; return; }
+  answers.review = review;
+  answers.nickname = $("#nickname").value.trim();
+  answers.stuck = $("#stuck").value.trim();
+
+  const btn = $("#submitBtn");
+  btn.disabled = true; btn.textContent = "送出中…";
+
+  if(!GAS_URL){
+    /* 預覽模式：直接顯示完成畫面 */
+    setTimeout(()=>{ goto(6); btn.disabled=false; btn.textContent="送出分享 ✦"; }, 600);
+    return;
+  }
+  try{
+    await fetch(GAS_URL, {
+      method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify(answers)
+    });
+    goto(6);
+  }catch(e){
+    alert("送出失敗，請檢查網路後再試一次。");
+  }
+  btn.disabled = false; btn.textContent = "送出分享 ✦";
+};
+</script>
+</body>
+</html>
